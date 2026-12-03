@@ -123,6 +123,8 @@ class ProductListDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductListExtension\Dependency\Plugin\ProductListPreCreatePluginInterface>
      */
     protected function getProductListPreCreatePlugins(): array
@@ -131,6 +133,8 @@ class ProductListDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductListExtension\Dependency\Plugin\ProductListPreUpdatePluginInterface>
      */
     protected function getProductListPreUpdatePlugins(): array
@@ -139,6 +143,8 @@ class ProductListDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductListExtension\Dependency\Plugin\ProductListDeletePreCheckPluginInterface>
      */
     protected function getProductListDeletePreCheckPlugins(): array
