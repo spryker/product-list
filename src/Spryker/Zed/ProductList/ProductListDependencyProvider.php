@@ -48,6 +48,8 @@ class ProductListDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_PRODUCT_LIST_DELETE_PRE_CHECK = 'PLUGINS_PRODUCT_LIST_DELETE_PRE_CHECK';
 
+    public const string PLUGINS_CUSTOMER_PRODUCT_LIST_COLLECTION_EXPANDER = 'PLUGINS_CUSTOMER_PRODUCT_LIST_COLLECTION_EXPANDER';
+
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -64,6 +66,7 @@ class ProductListDependencyProvider extends AbstractBundleDependencyProvider
         $container = $this->addProductListPreUpdatePlugins($container);
         $container = $this->addProductListDeletePreCheckPlugins($container);
         $container = $this->addProductFacade($container);
+        $container = $this->addCustomerProductListCollectionExpanderPlugins($container);
 
         return $container;
     }
@@ -148,6 +151,25 @@ class ProductListDependencyProvider extends AbstractBundleDependencyProvider
      * @return array<\Spryker\Zed\ProductListExtension\Dependency\Plugin\ProductListDeletePreCheckPluginInterface>
      */
     protected function getProductListDeletePreCheckPlugins(): array
+    {
+        return [];
+    }
+
+    protected function addCustomerProductListCollectionExpanderPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_CUSTOMER_PRODUCT_LIST_COLLECTION_EXPANDER, function (): array {
+            return $this->getCustomerProductListCollectionExpanderPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @api
+     *
+     * @return list<\Spryker\Zed\ProductListExtension\Dependency\Plugin\CustomerProductListCollectionExpanderPluginInterface>
+     */
+    protected function getCustomerProductListCollectionExpanderPlugins(): array
     {
         return [];
     }

@@ -8,6 +8,8 @@
 namespace Spryker\Zed\ProductList\Business;
 
 use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
+use Spryker\Zed\ProductList\Business\Expander\CustomerProductListCollectionExpander;
+use Spryker\Zed\ProductList\Business\Expander\CustomerProductListCollectionExpanderInterface;
 use Spryker\Zed\ProductList\Business\KeyGenerator\ProductListKeyGenerator;
 use Spryker\Zed\ProductList\Business\KeyGenerator\ProductListKeyGeneratorInterface;
 use Spryker\Zed\ProductList\Business\ProductList\ProductListPostSaverInterface;
@@ -161,6 +163,19 @@ class ProductListBusinessFactory extends AbstractBusinessFactory
     public function getProductListDeletePreCheckPlugins(): array
     {
         return $this->getProvidedDependency(ProductListDependencyProvider::PLUGINS_PRODUCT_LIST_DELETE_PRE_CHECK);
+    }
+
+    public function createCustomerProductListCollectionExpander(): CustomerProductListCollectionExpanderInterface
+    {
+        return new CustomerProductListCollectionExpander($this->getCustomerProductListCollectionExpanderPlugins());
+    }
+
+    /**
+     * @return list<\Spryker\Zed\ProductListExtension\Dependency\Plugin\CustomerProductListCollectionExpanderPluginInterface>
+     */
+    public function getCustomerProductListCollectionExpanderPlugins(): array
+    {
+        return $this->getProvidedDependency(ProductListDependencyProvider::PLUGINS_CUSTOMER_PRODUCT_LIST_COLLECTION_EXPANDER);
     }
 
     public function createProductListKeyGenerator(): ProductListKeyGeneratorInterface
